@@ -65,15 +65,15 @@ class FAQCategoryAdmin(TranslatableAdmin):
 
 
 @admin.register(FAQ)
-class FAQAdmin(admin.ModelAdmin):
+class FAQAdmin(TranslatableAdmin):
     """
-    Enhanced admin interface for FAQ model.
+    Enhanced admin interface for FAQ model with multilingual support.
     """
     
     list_display = ['question', 'category', 'order', 'is_featured', 'is_published', 'view_count', 'created_at']
     list_filter = ['category', 'is_featured', 'is_published', 'is_active', 'created_at']
     list_editable = ['order', 'is_featured', 'is_published']
-    search_fields = ['question', 'answer', 'keywords', 'tags']
+    search_fields = ['translations__question', 'translations__answer', 'translations__keywords', 'translations__tags']
     ordering = ['category__order', 'order', '-is_featured']
     
     fieldsets = (
@@ -202,15 +202,15 @@ class StaticPageAdmin(TranslatableAdmin):
 
 
 @admin.register(ContactInfo)
-class ContactInfoAdmin(admin.ModelAdmin):
+class ContactInfoAdmin(TranslatableAdmin):
     """
-    Admin interface for ContactInfo model.
+    Admin interface for ContactInfo model with multilingual support.
     """
     
     list_display = ['company_name', 'phone_primary', 'email_general', 'is_active', 'created_at']
     list_filter = ['is_active', 'created_at']
     list_editable = ['is_active']
-    search_fields = ['company_name', 'address', 'phone_primary', 'email_general']
+    search_fields = ['translations__company_name', 'translations__address', 'phone_primary', 'email_general']
     readonly_fields = ['id', 'created_at', 'updated_at']
     
     fieldsets = (
@@ -412,15 +412,15 @@ class ContactMessageAdmin(admin.ModelAdmin):
 
 
 @admin.register(SupportFAQ)
-class SupportFAQAdmin(admin.ModelAdmin):
+class SupportFAQAdmin(TranslatableAdmin):
     """
-    Admin interface for SupportFAQ model.
+    Admin interface for SupportFAQ model with multilingual support.
     """
     
     list_display = ['question', 'category', 'order', 'is_active', 'created_at']
     list_filter = ['category', 'is_active', 'created_at']
     list_editable = ['order', 'is_active']
-    search_fields = ['question', 'whatsapp_message']
+    search_fields = ['translations__question', 'translations__whatsapp_message']
     ordering = ['category', 'order', 'created_at']
     
     fieldsets = (
@@ -591,13 +591,13 @@ class BannerAdmin(TranslatableAdmin):
 
 
 @admin.register(SiteSettings)
-class SiteSettingsAdmin(admin.ModelAdmin):
+class SiteSettingsAdmin(TranslatableAdmin):
     """
-    Admin interface for SiteSettings model (singleton).
+    Admin interface for SiteSettings model (singleton) with multilingual support.
     """
 
     list_display = ['site_name', 'default_language', 'maintenance_mode', 'created_at', 'updated_at']
-    search_fields = ['site_name', 'site_description']
+    search_fields = ['translations__site_name', 'translations__site_description']
 
     fieldsets = (
         (_('Basic Site Information'), {

@@ -7,11 +7,11 @@ import { useFAQ } from '@/hooks/useFAQ';
 import { SkeletonLoader } from '@/components/ui/SkeletonLoader';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { 
-  ChevronDown, 
-  ChevronUp, 
-  Search, 
-  MessageCircle, 
+import {
+  ChevronDown,
+  ChevronUp,
+  Search,
+  MessageCircle,
   HelpCircle,
   Filter,
   X
@@ -26,7 +26,7 @@ export default function FAQPage() {
   const [showCategories, setShowCategories] = useState(false);
 
   // Filter FAQs based on search query
-  const filteredFAQs = faqs.filter(faq => 
+  const filteredFAQs = faqs.filter(faq =>
     faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
     faq.answer.toLowerCase().includes(searchQuery.toLowerCase())
   );
@@ -123,11 +123,10 @@ export default function FAQPage() {
                       <div className="p-2">
                         <button
                           onClick={() => handleCategorySelect(null)}
-                          className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors ${
-                            !selectedCategory 
-                              ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' 
-                              : 'hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
-                          }`}
+                          className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors ${!selectedCategory
+                            ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
+                            : 'hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
+                            }`}
                         >
                           {t('filter.allCategories')}
                         </button>
@@ -135,11 +134,10 @@ export default function FAQPage() {
                           <button
                             key={category}
                             onClick={() => handleCategorySelect(category)}
-                            className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors ${
-                              selectedCategory === category
-                                ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
-                                : 'hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
-                            }`}
+                            className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors ${selectedCategory === category
+                              ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
+                              : 'hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300'
+                              }`}
                           >
                             {category}
                           </button>
@@ -206,8 +204,8 @@ export default function FAQPage() {
                   {searchQuery ? t('search.noResults') : t('noFAQs')}
                 </h3>
                 <p className="text-gray-600 dark:text-gray-300 mb-6">
-                  {searchQuery 
-                    ? t('search.noResultsDesc') 
+                  {searchQuery
+                    ? t('search.noResultsDesc')
                     : t('noFAQsDesc')
                   }
                 </p>
@@ -286,8 +284,8 @@ export default function FAQPage() {
                 {t('contact.description')}
               </p>
               <Link href="/contact">
-                <Button 
-                  variant="secondary" 
+                <Button
+                  variant="secondary"
                   size="lg"
                   className="bg-white text-blue-600 hover:bg-blue-50"
                 >

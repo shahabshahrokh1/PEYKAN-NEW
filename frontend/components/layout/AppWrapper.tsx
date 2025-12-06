@@ -3,6 +3,7 @@
 import { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import Navbar from '../Navbar';
+import Footer from '../home/Footer';
 import SupportButton from '../common/SupportButton';
 
 interface AppWrapperProps {
@@ -26,6 +27,8 @@ export default function AppWrapper({ children }: AppWrapperProps) {
       <main className="flex-1 transition-all duration-300">
         {children}
       </main>
+      
+      <Footer />
       
       <SupportButton />
     </div>

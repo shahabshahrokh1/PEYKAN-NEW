@@ -3,11 +3,21 @@ Django settings for Peykan Tourism Ecommerce Platform.
 """
 
 import os
+import sys
 from pathlib import Path
 from decouple import config, Csv
 import dj_database_url
 from dotenv import load_dotenv
 import logging.config
+
+# Apply Python 3.14 compatibility patch if needed
+if sys.version_info >= (3, 14):
+    try:
+        from peykan.python314_patch import patch_context_copy
+        print("⚠ WARNING: Running on Python 3.14 with Django 5.1.5")
+        print("  This is not officially supported. Consider downgrading to Python 3.12 or 3.13")
+    except ImportError:
+        pass
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent

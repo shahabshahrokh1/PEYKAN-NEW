@@ -1,48 +1,190 @@
-# Core Django
+# ===================================
+# Peykan Tourism Platform - Backend Requirements
+# ===================================
+# نکات مهم برای نصب در ویندوز:
+# 1. ابتدا یک virtual environment جدید بسازید: python -m venv venv
+# 2. virtual environment را فعال کنید: venv\Scripts\activate
+# 3. pip را به‌روزرسانی کنید: python -m pip install --upgrade pip
+# 4. سپس requirements را نصب کنید: pip install -r requirements.txt
+#
+# مشکلات احتمالی و راه‌حل‌ها:
+# - اگر virtual environment قدیمی با Python دیگری ساخته شده، باید دوباره بسازید
+# - psycopg2-binary در ویندوز نیاز به PostgreSQL دارد (برای development اختیاری است)
+# - در صورت مشکل با psycopg2، می‌توانید از SQLite استفاده کنید (پیش‌فرض development)
+# ===================================
+
+# ===================================
+# Core Django Framework
+# ===================================
 Django==5.1.5
+# مشکل: ModuleNotFoundError: No module named 'django'
+# راه‌حل: اولین پکیج که باید نصب شود، همیشه ابتدا Django را نصب کنید
+
 djangorestframework==3.15.2
+# وابستگی: Django
+# برای ساخت REST API
+
 django-cors-headers==4.6.0
+# وابستگی: Django
+# برای مدیریت CORS و ارتباط با فرانت‌اند Next.js
+
 django-filter==24.3
+# وابستگی: Django
+# برای فیلتر کردن داده‌ها در API
+
 django-environ==0.11.2
+# برای مدیریت environment variables
+
 python-decouple==3.8
+# برای خواندن تنظیمات از فایل .env
 
-# Database
+# ===================================
+# Database Configuration
+# ===================================
 dj-database-url==2.3.0
-psycopg2-binary==2.9.10
+# برای پارس کردن DATABASE_URL
 
+# psycopg2-binary==2.9.10
+# ⚠️ مشکل در ویندوز: pg_config executable not found
+# راه‌حل: این پکیج فقط برای PostgreSQL در production لازم است
+# در development از SQLite استفاده می‌شود، پس نیازی به نصب ندارد
+# اگر می‌خواهید PostgreSQL در local استفاده کنید:
+# 1. PostgreSQL را نصب کنید
+# 2. pg_config را به PATH اضافه کنید
+# 3. یا از wheel از https://www.lfd.uci.edu/~gohlke/pythonlibs/ دانلود کنید
+
+# ===================================
 # Authentication & Security
+# ===================================
 djangorestframework-simplejwt==5.4.0
+# وابستگی: djangorestframework
+# برای JWT authentication
+
 django-allauth==65.3.0
+# وابستگی: Django
+# مشکل: ModuleNotFoundError: No module named 'allauth'
+# راه‌حل: باید بعد از Django نصب شود
+
 dj-rest-auth==7.0.0
+# وابستگی: djangorestframework, django-allauth
+# برای REST API authentication
 
-# Internationalization
+# ===================================
+# Internationalization (چندزبانه)
+# ===================================
 django-modeltranslation==0.19.8
+# وابستگی: Django
+# مشکل: ModuleNotFoundError: No module named 'modeltranslation'
+# راه‌حل: باید بعد از Django نصب شود
+# برای ترجمه مدل‌ها به زبان‌های مختلف
+
 django-parler==2.3
+# وابستگی: Django
+# برای مدیریت محتوای چندزبانه
 
+# ===================================
 # API Documentation
+# ===================================
 drf-spectacular==0.28.0
+# وابستگی: djangorestframework, PyYAML, jsonschema
+# برای تولید خودکار OpenAPI/Swagger documentation
+
 drf-nested-routers==0.94.2
+# وابستگی: djangorestframework
+# برای nested routing در API
 
+# ===================================
 # Image Processing
+# ===================================
 Pillow==11.1.0
+# برای پردازش تصاویر
+# نکته: در ویندوز ممکن است نصب آن زمان‌بر باشد
 
-# Development
+# ===================================
+# Development Tools
+# ===================================
 django-debug-toolbar==4.4.6
+# وابستگی: Django
+# مشکل: ModuleNotFoundError: No module named 'debug_toolbar'
+# راه‌حل: باید بعد از Django نصب شود
+# فقط برای development، در production غیرفعال است
 
-# Production
+# ===================================
+# Production Server
+# ===================================
 whitenoise==6.8.2
+# برای serve کردن static files در production
+
 gunicorn==23.0.0
+# ⚠️ نکته: gunicorn در ویندوز کار نمی‌کند
+# در ویندوز از python manage.py runserver استفاده کنید
+# در production (Linux) از gunicorn استفاده می‌شود
 
-# Utilities
+# ===================================
+# Background Tasks & Caching
+# ===================================
 python-dotenv==1.0.1
-celery==5.4.0
-redis==5.2.1
-django-redis==5.4.0
-django-celery-beat==2.7.0
-requests==2.32.3
-google-auth==2.37.0
+# مشکل: ModuleNotFoundError: No module named 'dotenv'
+# راه‌حل: باید قبل از اجرای Django نصب شود
+# برای خواندن .env file
 
-# PDF Generation
+celery==5.4.0
+# مشکل: ModuleNotFoundError: No module named 'celery'
+# راه‌حل: باید همراه با redis و django-celery-beat نصب شود
+# برای background tasks و async processing
+
+redis==5.2.1
+# وابستگی: celery
+# برای caching و message broker
+
+django-redis==5.4.0
+# وابستگی: Django, redis
+# برای استفاده از Redis به عنوان cache backend
+
+django-celery-beat==2.7.0
+# وابستگی: celery, Django
+# مشکل: ModuleNotFoundError: No module named 'django_celery_beat'
+# راه‌حل: باید بعد از celery و Django نصب شود
+# برای scheduled tasks
+
+# ===================================
+# HTTP & External APIs
+# ===================================
+requests==2.32.3
+# برای HTTP requests به API های خارجی
+
+google-auth==2.37.0
+# برای Google OAuth authentication
+
+# ===================================
+# PDF Generation (تولید فاکتور)
+# ===================================
 reportlab==4.2.5
+# برای تولید PDF
+# نکته: در ویندوز ممکن است نصب آن زمان‌بر باشد
+
 arabic-reshaper==3.0.0
+# برای reshape کردن متن عربی/فارسی در PDF
+
 python-bidi==0.6.1
+# برای پشتیبانی از RTL در PDF
+
+# ===================================
+# ترتیب نصب پیشنهادی برای جلوگیری از خطا:
+# ===================================
+# 1. pip install --upgrade pip
+# 2. pip install Django djangorestframework
+# 3. pip install django-cors-headers django-filter djangorestframework-simplejwt
+# 4. pip install django-environ python-decouple dj-database-url
+# 5. pip install whitenoise requests python-dotenv
+# 6. pip install Pillow reportlab
+# 7. pip install celery redis django-redis
+# 8. pip install django-celery-beat
+# 9. pip install django-modeltranslation django-parler
+# 10. pip install drf-spectacular arabic-reshaper python-bidi
+# 11. pip install django-allauth dj-rest-auth
+# 12. pip install drf-nested-routers google-auth
+# 13. pip install django-debug-toolbar
+#
+# یا به صورت ساده: pip install -r requirements.txt
+# (اگر مشکلی پیش آمد، به صورت دستی و مرحله‌ای نصب کنید)

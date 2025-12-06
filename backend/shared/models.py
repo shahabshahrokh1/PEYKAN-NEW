@@ -78,14 +78,33 @@ class StaticPage(BaseTranslatableModel):
         return f"{self.get_page_type_display()}"
 
 
-class ContactInfo(BaseModel):
+class ContactInfo(BaseTranslatableModel):
     """
-    Model for contact information.
+    Model for contact information with multilingual support.
     """
     
-    # Basic contact info
-    company_name = models.CharField(max_length=200, verbose_name=_('Company Name'))
-    address = models.TextField(verbose_name=_('Address'))
+    # Translatable fields
+    translations = TranslatedFields(
+        company_name=models.CharField(
+            max_length=200, 
+            verbose_name=_('Company Name')
+        ),
+        address=models.TextField(
+            verbose_name=_('Address')
+        ),
+        working_hours=models.CharField(
+            max_length=100, 
+            default='9:00 AM - 6:00 PM', 
+            verbose_name=_('Working Hours')
+        ),
+        working_days=models.CharField(
+            max_length=100, 
+            default='Monday - Friday', 
+            verbose_name=_('Working Days')
+        ),
+    )
+    
+    # Non-translatable fields (same across all languages)
     phone_primary = models.CharField(max_length=20, verbose_name=_('Primary Phone'))
     phone_secondary = models.CharField(
         max_length=20, 
@@ -100,18 +119,6 @@ class ContactInfo(BaseModel):
     email_sales = models.EmailField(
         blank=True, 
         verbose_name=_('Sales Email')
-    )
-    
-    # Working hours
-    working_hours = models.CharField(
-        max_length=100, 
-        default='9:00 AM - 6:00 PM', 
-        verbose_name=_('Working Hours')
-    )
-    working_days = models.CharField(
-        max_length=100, 
-        default='Monday - Friday', 
-        verbose_name=_('Working Days')
     )
     
     # Location
@@ -278,21 +285,32 @@ class FAQCategory(BaseTranslatableModel):
             return self.slug
 
 
-class FAQ(BaseModel):
+class FAQ(BaseTranslatableModel):
     """
-    Enhanced FAQ model with better organization and features.
+    Enhanced FAQ model with multilingual support and better organization.
     """
     
-    # Basic fields (keeping compatibility with existing data)
-    question = models.CharField(max_length=500, verbose_name=_('Question'))
-    answer = models.TextField(verbose_name=_('Answer'))
-    
-    # Enhanced fields
-    keywords = models.CharField(
-        max_length=255, 
-        blank=True, 
-        verbose_name=_('Search Keywords'),
-        help_text=_('Keywords to help users find this FAQ')
+    # Translatable fields
+    translations = TranslatedFields(
+        question=models.CharField(
+            max_length=500, 
+            verbose_name=_('Question')
+        ),
+        answer=models.TextField(
+            verbose_name=_('Answer')
+        ),
+        keywords=models.CharField(
+            max_length=255, 
+            blank=True, 
+            verbose_name=_('Search Keywords'),
+            help_text=_('Keywords to help users find this FAQ')
+        ),
+        tags=models.CharField(
+            max_length=255, 
+            blank=True, 
+            verbose_name=_('Tags'),
+            help_text=_('Comma-separated tags for categorization')
+        ),
     )
     
     # Category relationship (nullable for migration)
@@ -328,14 +346,6 @@ class FAQ(BaseModel):
         verbose_name=_('Is Published')
     )
     
-    # Tags for better searchability
-    tags = models.CharField(
-        max_length=255, 
-        blank=True, 
-        verbose_name=_('Tags'),
-        help_text=_('Comma-separated tags for categorization')
-    )
-    
     class Meta:
         ordering = ['category__order', 'order', '-is_featured', 'created_at']
         verbose_name = _('FAQ')
@@ -362,9 +372,9 @@ class FAQ(BaseModel):
         return []
 
 
-class SupportFAQ(BaseModel):
+class SupportFAQ(BaseTranslatableModel):
     """
-    Model for predefined support questions that users can select from.
+    Model for predefined support questions with multilingual support.
     """
     
     CATEGORY_CHOICES = [
@@ -374,22 +384,23 @@ class SupportFAQ(BaseModel):
         ('general', _('General Support')),
     ]
     
+    # Translatable fields
+    translations = TranslatedFields(
+        question=models.CharField(
+            max_length=500,
+            verbose_name=_('Question')
+        ),
+        whatsapp_message=models.TextField(
+            verbose_name=_('WhatsApp Message'),
+            help_text=_('Pre-filled message that will be sent to WhatsApp')
+        ),
+    )
+    
     # Question details
     category = models.CharField(
         max_length=20,
         choices=CATEGORY_CHOICES,
         verbose_name=_('Category')
-    )
-    
-    question = models.CharField(
-        max_length=500,
-        verbose_name=_('Question')
-    )
-    
-    # Pre-filled message for WhatsApp
-    whatsapp_message = models.TextField(
-        verbose_name=_('WhatsApp Message'),
-        help_text=_('Pre-filled message that will be sent to WhatsApp')
     )
     
     # Display order
@@ -740,22 +751,64 @@ class Banner(BaseTranslatableModel):
         return (self.click_count / self.view_count) * 100
 
 
-class SiteSettings(BaseModel):
+class SiteSettings(BaseTranslatableModel):
     """
-    Global site settings and defaults.
+    Global site settings and defaults with multilingual support.
     Singleton model - only one instance allowed.
     """
 
-    # Basic site information
-    site_name = models.CharField(
-        max_length=100,
-        default='Peykan Tourism',
-        verbose_name=_('Site Name')
+    # Translatable fields
+    translations = TranslatedFields(
+        site_name=models.CharField(
+            max_length=100,
+            default='Peykan Tourism',
+            verbose_name=_('Site Name')
+        ),
+        site_description=models.TextField(
+            blank=True,
+            verbose_name=_('Site Description')
+        ),
+        default_hero_title=models.CharField(
+            max_length=200,
+            default='Welcome to Peykan Tourism',
+            verbose_name=_('Default Hero Title'),
+            help_text=_('Title shown when no hero slides exist')
+        ),
+        default_hero_subtitle=models.CharField(
+            max_length=300,
+            default='Discover amazing places',
+            verbose_name=_('Default Hero Subtitle'),
+            help_text=_('Subtitle shown when no hero slides exist')
+        ),
+        default_hero_description=models.TextField(
+            default='Your gateway to amazing travel experiences',
+            verbose_name=_('Default Hero Description'),
+            help_text=_('Description shown when no hero slides exist')
+        ),
+        default_hero_button_text=models.CharField(
+            max_length=50,
+            default='Explore Tours',
+            verbose_name=_('Default Hero Button Text'),
+            help_text=_('Button text shown when no hero slides exist')
+        ),
+        maintenance_message=models.TextField(
+            blank=True,
+            verbose_name=_('Maintenance Message'),
+            help_text=_('Message to show when site is in maintenance mode')
+        ),
+        default_meta_title=models.CharField(
+            max_length=60,
+            blank=True,
+            verbose_name=_('Default Meta Title')
+        ),
+        default_meta_description=models.CharField(
+            max_length=160,
+            blank=True,
+            verbose_name=_('Default Meta Description')
+        ),
     )
-    site_description = models.TextField(
-        blank=True,
-        verbose_name=_('Site Description')
-    )
+
+    # Non-translatable fields
     default_language = models.CharField(
         max_length=10,
         default='fa',
@@ -796,30 +849,6 @@ class SiteSettings(BaseModel):
         help_text=_('Fallback image for events')
     )
     
-    # Default Hero Slider Content (when no slides exist)
-    default_hero_title = models.CharField(
-        max_length=200,
-        default='Welcome to Peykan Tourism',
-        verbose_name=_('Default Hero Title'),
-        help_text=_('Title shown when no hero slides exist')
-    )
-    default_hero_subtitle = models.CharField(
-        max_length=300,
-        default='Discover amazing places',
-        verbose_name=_('Default Hero Subtitle'),
-        help_text=_('Subtitle shown when no hero slides exist')
-    )
-    default_hero_description = models.TextField(
-        default='Your gateway to amazing travel experiences',
-        verbose_name=_('Default Hero Description'),
-        help_text=_('Description shown when no hero slides exist')
-    )
-    default_hero_button_text = models.CharField(
-        max_length=50,
-        default='Explore Tours',
-        verbose_name=_('Default Hero Button Text'),
-        help_text=_('Button text shown when no hero slides exist')
-    )
     default_hero_button_url = models.CharField(
         max_length=200,
         default='/tours',
@@ -840,23 +869,6 @@ class SiteSettings(BaseModel):
     maintenance_mode = models.BooleanField(
         default=False,
         verbose_name=_('Maintenance Mode')
-    )
-    maintenance_message = models.TextField(
-        blank=True,
-        verbose_name=_('Maintenance Message'),
-        help_text=_('Message to show when site is in maintenance mode')
-    )
-
-    # SEO defaults
-    default_meta_title = models.CharField(
-        max_length=60,
-        blank=True,
-        verbose_name=_('Default Meta Title')
-    )
-    default_meta_description = models.CharField(
-        max_length=160,
-        blank=True,
-        verbose_name=_('Default Meta Description')
     )
 
     class Meta:

@@ -317,24 +317,28 @@ export default function SupportModal({ isOpen, onClose }: SupportModalProps) {
                   </div>
                 ) : Array.isArray(supportFAQs) && supportFAQs.length > 0 ? (
                   <div className="space-y-2">
-                    {Object.entries(faqsByCategory || {}).map(([category, faqs]) => (
-                      <div key={category} className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
-                        <button
-                          onClick={() => handleCategoryToggle(category)}
-                          className="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 flex items-center justify-between text-left transition-colors"
-                        >
-                          <div className="flex items-center gap-2">
-                            <span className="text-lg">{getCategoryIcon(category)}</span>
-                            <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
-                              {t(`categories.${category}`)}
-                            </span>
-                          </div>
-                          {expandedCategories.has(category) ? (
-                            <ChevronUp className="w-4 h-4 text-gray-500" />
-                          ) : (
-                            <ChevronDown className="w-4 h-4 text-gray-500" />
-                          )}
-                        </button>
+                    {Object.entries(faqsByCategory || {}).map(([category, faqs]) => {
+                      // Skip if category is empty or invalid
+                      if (!category || category.trim() === '') return null;
+                      
+                      return (
+                        <div key={category} className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                          <button
+                            onClick={() => handleCategoryToggle(category)}
+                            className="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 flex items-center justify-between text-left transition-colors"
+                          >
+                            <div className="flex items-center gap-2">
+                              <span className="text-lg">{getCategoryIcon(category)}</span>
+                              <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                {t(`categories.${category}`, { defaultValue: category })}
+                              </span>
+                            </div>
+                            {expandedCategories.has(category) ? (
+                              <ChevronUp className="w-4 h-4 text-gray-500" />
+                            ) : (
+                              <ChevronDown className="w-4 h-4 text-gray-500" />
+                            )}
+                          </button>
 
                         <AnimatePresence>
                           {expandedCategories.has(category) && (
@@ -363,7 +367,8 @@ export default function SupportModal({ isOpen, onClose }: SupportModalProps) {
                           )}
                         </AnimatePresence>
                       </div>
-                    ))}
+                    );
+                    })}
                   </div>
                 ) : (
                   <div className="text-center py-4 text-sm text-gray-500 dark:text-gray-400">

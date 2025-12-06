@@ -11,7 +11,11 @@ const intlMiddleware = createMiddleware({
   defaultLocale,
 
   // Always show the locale prefix to avoid redirect issues
-  localePrefix: 'always'
+  localePrefix: 'always',
+
+  // Disable automatic locale detection to always use defaultLocale
+  // Users can still manually switch languages via the language switcher
+  localeDetection: false
 });
 
 export default function middleware(request: NextRequest) {
@@ -23,7 +27,7 @@ export default function middleware(request: NextRequest) {
     script-src 'self' 'unsafe-eval' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com;
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://accounts.google.com;
     img-src 'self' blob: data: https: http:;
-    font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:;
+    font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net https://r2cdn.perplexity.ai data:;
     connect-src 'self' http://localhost:8000 https://peykantravelistanbul.com https://www.peykantravelistanbul.com https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com wss://peykantravelistanbul.com ws://localhost:3000;
     media-src 'self' blob: data: http://localhost:8000 https://peykantravelistanbul.com https://www.peykantravelistanbul.com;
     frame-src 'self' https://accounts.google.com https://peykantravelistanbul.com https://www.peykantravelistanbul.com;

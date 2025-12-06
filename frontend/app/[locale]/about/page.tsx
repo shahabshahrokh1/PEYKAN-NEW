@@ -98,7 +98,7 @@ export default function AboutPage() {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="prose prose-lg dark:prose-invert max-w-4xl mx-auto"
             >
-              <div 
+              <div
                 dangerouslySetInnerHTML={{ __html: page.content }}
                 className="leading-relaxed"
               />
@@ -225,8 +225,8 @@ export default function AboutPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/tours">
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   size="lg"
                   className="bg-white/20 border-white/30 text-white hover:bg-white/30"
                 >
@@ -234,8 +234,8 @@ export default function AboutPage() {
                 </Button>
               </Link>
               <Link href="/contact">
-                <Button 
-                  variant="secondary" 
+                <Button
+                  variant="secondary"
                   size="lg"
                   className="bg-white text-blue-600 hover:bg-blue-50"
                 >

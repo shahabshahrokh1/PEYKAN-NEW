@@ -80,31 +80,53 @@ class Command(BaseCommand):
             self.stdout.write(f"  {'✅ Created' if created else '📋 Updated'} {page_type}")
 
     def _create_contact_info(self):
-        """Create contact information"""
+        """Create contact information in 3 languages"""
         self.stdout.write("\n📞 Creating Contact Info...")
         
         contact, created = ContactInfo.objects.get_or_create(
-            company_name="Peykan Tourism",
+            slug='main-contact',
             defaults={
-                'address': 'Tehran, Iran - Valiasr Street, No. 123',
-                'phone_primary': '+98 21 1234 5678',
-                'phone_secondary': '+98 21 8765 4321',
-                'email_general': 'info@peykantourism.com',
-                'email_support': 'support@peykantourism.com',
-                'email_sales': 'sales@peykantourism.com',
-                'working_hours': '9:00 AM - 6:00 PM',
-                'working_days': 'Saturday - Thursday',
-                'latitude': Decimal('35.6892'),
-                'longitude': Decimal('51.3890'),
-                'instagram_url': 'https://instagram.com/peykantourism',
-                'telegram_url': 'https://t.me/peykantourism',
-                'whatsapp_number': '+989123456789',
-                'facebook_url': 'https://facebook.com/peykantourism',
-                'twitter_url': 'https://twitter.com/peykantourism',
-                'linkedin_url': 'https://linkedin.com/company/peykantourism',
+                'phone_primary': '+90 212 555 0123',
+                'phone_secondary': '+90 212 555 0124',
+                'email_general': 'info@peykantravelistanbul.com',
+                'email_support': 'support@peykantravelistanbul.com',
+                'email_sales': 'sales@peykantravelistanbul.com',
+                'latitude': Decimal('41.0082'),
+                'longitude': Decimal('28.9784'),
+                'instagram_url': 'https://instagram.com/peykantravel',
+                'telegram_url': 'https://t.me/peykansupport',
+                'whatsapp_number': '+90 555 123 4567',
+                'facebook_url': 'https://facebook.com/peykantravel',
+                'twitter_url': 'https://twitter.com/peykantravel',
+                'linkedin_url': 'https://linkedin.com/company/peykantravel',
             }
         )
-        self.stdout.write(f"  {'✅ Created' if created else '📋 Updated'} contact info")
+        
+        # English
+        contact.set_current_language('en')
+        contact.company_name = 'Peykan Tourism'
+        contact.address = 'Sultanahmet Square, Fatih, Istanbul, Turkey'
+        contact.working_hours = '9:00 AM - 6:00 PM'
+        contact.working_days = 'Monday - Friday'
+        contact.save()
+        
+        # Persian
+        contact.set_current_language('fa')
+        contact.company_name = 'پیکان توریسم'
+        contact.address = 'میدان سلطان احمد، فاتح، استانبول، ترکیه'
+        contact.working_hours = '۹ صبح تا ۶ عصر'
+        contact.working_days = 'دوشنبه تا جمعه'
+        contact.save()
+        
+        # Turkish
+        contact.set_current_language('tr')
+        contact.company_name = 'Peykan Turizm'
+        contact.address = 'Sultanahmet Meydani, Fatih, Istanbul, Turkiye'
+        contact.working_hours = '09:00 - 18:00'
+        contact.working_days = 'Pazartesi - Cuma'
+        contact.save()
+        
+        self.stdout.write(f"  {'✅ Created' if created else '📋 Updated'} contact info in 3 languages")
 
     def _create_contact_messages(self):
         """Create sample contact messages"""
@@ -192,40 +214,91 @@ class Command(BaseCommand):
              'Free cancellation up to 48 hours before tour.', 'لغو رایگان تا ۴۸ ساعت قبل از تور.', 'Turdan 48 saat öncesine kadar ücretsiz iptal.'),
         ]
         
-        for cat_slug, en_q, fa_q, tr_q, en_a, fa_a, tr_a in faqs_data:
-            # Create FAQ with English
+        for i, (cat_slug, en_q, fa_q, tr_q, en_a, fa_a, tr_a) in enumerate(faqs_data):
+            # Create FAQ
             faq = FAQ.objects.create(
                 category=categories[cat_slug],
-                question=en_q,
-                answer=en_a,
+                slug=f'faq-{cat_slug}-{i+1}',
                 is_featured=True,
                 is_published=True,
             )
+            
+            # English
+            faq.set_current_language('en')
+            faq.question = en_q
+            faq.answer = en_a
+            faq.keywords = f'{en_q} {en_a}'[:100]
+            faq.tags = cat_slug
+            faq.save()
+            
+            # Persian
+            faq.set_current_language('fa')
+            faq.question = fa_q
+            faq.answer = fa_a
+            faq.keywords = f'{fa_q} {fa_a}'[:100]
+            faq.tags = cat_slug
+            faq.save()
+            
+            # Turkish
+            faq.set_current_language('tr')
+            faq.question = tr_q
+            faq.answer = tr_a
+            faq.keywords = f'{tr_q} {tr_a}'[:100]
+            faq.tags = cat_slug
+            faq.save()
+            
             self.stdout.write(f"  ✅ Created FAQ: {en_q[:50]}")
 
     def _create_support_faqs(self):
-        """Create support FAQs"""
+        """Create support FAQs in 3 languages"""
         self.stdout.write("\n🆘 Creating Support FAQs...")
         
         support_data = [
-            ('booking', 'I need help with booking', 'Hello, I need help with booking a tour.', 1),
-            ('cancellation', 'I want to cancel my booking', 'Hello, I would like to cancel my booking.', 2),
-            ('transfer', 'Question about transfer service', 'Hello, I have a question about transfer service.', 3),
-            ('general', 'General inquiry', 'Hello, I have a general question.', 4),
+            ('booking', 
+             'I need help with booking', 'به کمک برای رزرو نیاز دارم', 'Rezervasyon için yardıma ihtiyacım var',
+             'Hello, I need help with booking a tour.', 'سلام، برای رزرو تور به کمک نیاز دارم.', 'Merhaba, tur rezervasyonu için yardıma ihtiyacım var.',
+             1),
+            ('cancellation', 
+             'I want to cancel my booking', 'می‌خواهم رزرو خود را لغو کنم', 'Rezervasyonumu iptal etmek istiyorum',
+             'Hello, I would like to cancel my booking.', 'سلام، می‌خواهم رزرو خود را لغو کنم.', 'Merhaba, rezervasyonumu iptal etmek istiyorum.',
+             2),
+            ('transfer', 
+             'Question about transfer service', 'سوال درباره سرویس ترانسفر', 'Transfer hizmeti hakkında soru',
+             'Hello, I have a question about transfer service.', 'سلام، درباره سرویس ترانسفر سوال دارم.', 'Merhaba, transfer hizmeti hakkında bir sorum var.',
+             3),
+            ('general', 
+             'General inquiry', 'سوال عمومی', 'Genel soru',
+             'Hello, I have a general question.', 'سلام، یک سوال عمومی دارم.', 'Merhaba, genel bir sorum var.',
+             4),
         ]
         
-        for category, question, message, order in support_data:
-            faq, created = SupportFAQ.objects.get_or_create(
+        for i, (category, en_q, fa_q, tr_q, en_msg, fa_msg, tr_msg, order) in enumerate(support_data):
+            faq = SupportFAQ.objects.create(
                 category=category,
-                question=question,
-                defaults={
-                    'whatsapp_message': message,
-                    'order': order,
-                    'is_active': True,
-                }
+                slug=f'support-faq-{category}-{i+1}',
+                order=order,
+                is_active=True,
             )
-            if created:
-                self.stdout.write(f"  ✅ Created support FAQ: {question}")
+            
+            # English
+            faq.set_current_language('en')
+            faq.question = en_q
+            faq.whatsapp_message = en_msg
+            faq.save()
+            
+            # Persian
+            faq.set_current_language('fa')
+            faq.question = fa_q
+            faq.whatsapp_message = fa_msg
+            faq.save()
+            
+            # Turkish
+            faq.set_current_language('tr')
+            faq.question = tr_q
+            faq.whatsapp_message = tr_msg
+            faq.save()
+            
+            self.stdout.write(f"  ✅ Created support FAQ: {en_q}")
 
     def _create_hero_sliders(self):
         """Create hero sliders in 3 languages"""
@@ -327,26 +400,59 @@ class Command(BaseCommand):
             self.stdout.write(f"  {'✅ Created' if created else '📋 Updated'} banner: {banner_type}")
 
     def _create_site_settings(self):
-        """Create or update site settings"""
+        """Create or update site settings in 3 languages"""
         self.stdout.write("\n⚙️ Creating Site Settings...")
         
         settings = SiteSettings.get_settings()
-        settings.site_name = 'Peykan Tourism'
-        settings.site_description = 'Your gateway to amazing travel experiences in Iran'
+        
+        # Non-translatable fields
         settings.default_language = 'fa'
         settings.default_phone = '+98 21 1234 5678'
         settings.default_email = 'info@peykantourism.com'
+        settings.default_hero_button_url = '/tours'
+        settings.maintenance_mode = False
+        settings.save()
+        
+        # English
+        settings.set_current_language('en')
+        settings.site_name = 'Peykan Tourism'
+        settings.site_description = 'Your gateway to amazing travel experiences in Istanbul'
         settings.default_hero_title = 'Welcome to Peykan Tourism'
         settings.default_hero_subtitle = 'Discover Amazing Places'
         settings.default_hero_description = 'Your gateway to amazing travel experiences'
         settings.default_hero_button_text = 'Explore Tours'
-        settings.default_hero_button_url = '/tours'
-        settings.default_meta_title = 'Peykan Tourism - Travel Agency in Iran'
-        settings.default_meta_description = 'Discover Iran with Peykan Tourism. Book tours, transfers, and experiences.'
-        settings.maintenance_mode = False
+        settings.maintenance_message = 'We are currently under maintenance. Please check back soon.'
+        settings.default_meta_title = 'Peykan Tourism - Travel Agency in Istanbul'
+        settings.default_meta_description = 'Discover Istanbul with Peykan Tourism. Book tours, transfers, and experiences.'
         settings.save()
         
-        self.stdout.write("  ✅ Site settings updated")
+        # Persian
+        settings.set_current_language('fa')
+        settings.site_name = 'پیکان توریسم'
+        settings.site_description = 'دروازه شما به تجربیات سفر شگفت‌انگیز در استانبول'
+        settings.default_hero_title = 'به پیکان توریسم خوش آمدید'
+        settings.default_hero_subtitle = 'مکان‌های شگفت‌انگیز را کشف کنید'
+        settings.default_hero_description = 'دروازه شما به تجربیات سفر شگفت‌انگیز'
+        settings.default_hero_button_text = 'مشاهده تورها'
+        settings.maintenance_message = 'ما در حال حاضر در حال تعمیر و نگهداری هستیم. لطفاً به زودی دوباره بررسی کنید.'
+        settings.default_meta_title = 'پیکان توریسم - آژانس مسافرتی در استانبول'
+        settings.default_meta_description = 'استانبول را با پیکان توریسم کشف کنید. تورها، ترانسفرها و تجربیات را رزرو کنید.'
+        settings.save()
+        
+        # Turkish
+        settings.set_current_language('tr')
+        settings.site_name = 'Peykan Turizm'
+        settings.site_description = 'İstanbul\'da harika seyahat deneyimlerine açılan kapınız'
+        settings.default_hero_title = 'Peykan Turizm\'e Hoş Geldiniz'
+        settings.default_hero_subtitle = 'Harika Yerleri Keşfedin'
+        settings.default_hero_description = 'Harika seyahat deneyimlerine açılan kapınız'
+        settings.default_hero_button_text = 'Turları Keşfet'
+        settings.maintenance_message = 'Şu anda bakımdayız. Lütfen yakında tekrar kontrol edin.'
+        settings.default_meta_title = 'Peykan Turizm - İstanbul\'da Seyahat Acentesi'
+        settings.default_meta_description = 'Peykan Turizm ile İstanbul\'u keşfedin. Turları, transferleri ve deneyimleri rezerve edin.'
+        settings.save()
+        
+        self.stdout.write("  ✅ Site settings updated in 3 languages")
 
     def _create_about_section(self):
         """Create About section with statistics and features"""

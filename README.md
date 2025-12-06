@@ -6,9 +6,18 @@ A comprehensive tourism e-commerce platform built with Django REST Framework and
 
 **📖 [Complete Documentation Index](./DOCUMENTATION_INDEX.md)**
 
+### Quick Start (Windows) 🪟
+- 🚀 **[راهنمای سریع فارسی](./شروع_سریع_ویندوز.md)** - برای کاربران فارسی‌زبان
+- 🚀 **[Windows Quick Start](./WINDOWS_QUICK_START.md)** - Complete Windows setup guide
+- ⚡ **Run:** `run-local-windows.bat` - One-click setup and run
+- ▶️ **Start:** `start-servers.bat` - Quick start servers
+- ⏹️ **Stop:** `stop-servers.bat` - Stop all servers
+
 ### Quick Links
 - 🚀 [Quick Start Guide](./docs/setup/QUICK_START.md)
 - 🔧 [Commands Cheatsheet](./docs/development/COMMANDS_CHEATSHEET.md)
+- 📝 [راهنمای راه‌اندازی لوکال](./docs/setup/راهنمای_راه_اندازی_لوکال.md)
+- 🌍 [Theme & Language System](./docs/features/THEME_AND_LANGUAGE_SYSTEM.md)
 - 🖼️ [Image Optimization](./docs/features/image-optimization/)
 - 🎨 [Hero Slider](./docs/features/hero-slider/)
 - 🎭 [Events System](./docs/features/events/)

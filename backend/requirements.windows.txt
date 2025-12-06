@@ -1,0 +1,55 @@
+# ===================================
+# Peykan Tourism Platform - Windows Development Requirements
+# ===================================
+# این فایل مخصوص نصب در ویندوز است و پکیج‌های مشکل‌دار را ندارد
+# برای نصب: pip install -r requirements.windows.txt
+# ===================================
+
+# Core Django Framework
+Django>=5.1.5
+djangorestframework>=3.15.2
+django-cors-headers>=4.6.0
+django-filter>=24.3
+django-environ>=0.11.2
+python-decouple>=3.8
+
+# Database (SQLite برای development)
+dj-database-url>=2.3.0
+# psycopg2-binary حذف شده - در ویندوز مشکل دارد و برای SQLite لازم نیست
+
+# Authentication & Security
+djangorestframework-simplejwt>=5.4.0
+django-allauth>=65.3.0
+dj-rest-auth>=7.0.0
+
+# Internationalization
+django-modeltranslation>=0.19.8
+django-parler>=2.3
+
+# API Documentation
+drf-spectacular>=0.28.0
+drf-nested-routers>=0.94.2
+
+# Image Processing
+Pillow>=11.1.0
+
+# Development
+django-debug-toolbar>=4.4.6
+
+# Production
+whitenoise>=6.8.2
+# gunicorn حذف شده - در ویندوز کار نمی‌کند
+
+# Utilities
+python-dotenv>=1.0.1
+celery>=5.4.0
+redis>=5.2.1
+django-redis>=5.4.0
+django-celery-beat>=2.7.0
+requests>=2.32.3
+google-auth>=2.37.0
+
+# PDF Generation
+reportlab>=4.2.5
+arabic-reshaper>=3.0.0
+python-bidi>=0.6.1

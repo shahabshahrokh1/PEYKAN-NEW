@@ -6,7 +6,6 @@ import TransferBookingSection from '../../components/home/TransferBookingSection
 import CarRentalSection from '../../components/car-rentals/CarRentalSection';
 import FAQSection from '../../components/home/FAQSection';
 import CTASection from '../../components/home/CTASection';
-import Footer from '../../components/home/Footer';
 import Banner from '../../components/common/Banner';
 
 export default function Home() {
@@ -50,9 +49,6 @@ export default function Home() {
 
       {/* About Section */}
       <AboutSection />
-
-      {/* Footer */}
-      <Footer />
     </div>
   );
 } 

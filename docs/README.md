@@ -43,6 +43,7 @@
 - [راهنمای تست](./features/invoices/INVOICE_TESTING_GUIDE.md)
 
 #### 🎯 [Other Features](./features/)
+- [Theme & Language System](./features/THEME_AND_LANGUAGE_SYSTEM.md)
 - [Banner Setup](./features/BANNER_SETUP_GUIDE.md)
 - [Smart RTL Detection](./features/SMART_RTL_DETECTION.md)
 
@@ -86,6 +87,7 @@
 3. 🎨 [Hero Slider Guide](./features/hero-slider/HERO_SLIDER_GUIDE_FA.md)
 
 ### برای کار با قابلیت‌های خاص:
+- **زبان و تم:** [Theme & Language System](./features/THEME_AND_LANGUAGE_SYSTEM.md)
 - **تصاویر:** [Image Optimization](./features/image-optimization/IMAGE_OPTIMIZATION_README.md)
 - **رویدادها:** [Events System](./features/events/README_EVENT_SYSTEM.md)
 - **فاکتور:** [Invoice System](./features/invoices/INVOICE_SYSTEM_ANALYSIS.md)
@@ -133,6 +135,7 @@ peykan-tourism/
 ## 🔍 جستجوی سریع
 
 ### مشکلات رایج:
+- **زبان یا تم اشتباه:** [Theme & Language Guide](./features/THEME_AND_LANGUAGE_SYSTEM.md)
 - **تصاویر لود نمیشوند:** [Image Optimization Guide](./features/image-optimization/IMAGE_OPTIMIZATION_README.md)
 - **Hero Slider کار نمیکند:** [Hero Slider Fixes](./features/hero-slider/HERO_SLIDER_FIXES.md)
 - **خطای CSRF:** استفاده از `fix-csrf-issue.sh`

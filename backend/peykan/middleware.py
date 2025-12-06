@@ -15,30 +15,40 @@ class LanguageMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-        # Get language from Accept-Language header
-        accept_language = request.META.get('HTTP_ACCEPT_LANGUAGE', '')
+        # Priority 1: Get language from query parameter
+        lang_param = request.GET.get('language', '').lower()
         
-        # Parse Accept-Language header
-        if accept_language:
-            # Extract the first language code
-            lang_code = accept_language.split(',')[0].split(';')[0].strip()
-            
-            # Map common language codes to our supported languages
-            if lang_code.startswith('fa') or lang_code.startswith('ar'):
-                request.LANGUAGE_CODE = 'fa'
-            elif lang_code.startswith('tr'):
-                request.LANGUAGE_CODE = 'tr'
-            elif lang_code.startswith('en'):
-                request.LANGUAGE_CODE = 'en'
-            else:
-                # Default to Persian
-                request.LANGUAGE_CODE = 'fa'
+        if lang_param in ['fa', 'en', 'tr']:
+            request.LANGUAGE_CODE = lang_param
         else:
-            # Default to Persian if no Accept-Language header
-            request.LANGUAGE_CODE = 'fa'
+            # Priority 2: Get language from Accept-Language header
+            accept_language = request.META.get('HTTP_ACCEPT_LANGUAGE', '')
+            
+            # Parse Accept-Language header
+            if accept_language:
+                # Extract the first language code
+                lang_code = accept_language.split(',')[0].split(';')[0].strip()
+                
+                # Map common language codes to our supported languages
+                if lang_code.startswith('fa') or lang_code.startswith('ar'):
+                    request.LANGUAGE_CODE = 'fa'
+                elif lang_code.startswith('tr'):
+                    request.LANGUAGE_CODE = 'tr'
+                elif lang_code.startswith('en'):
+                    request.LANGUAGE_CODE = 'en'
+                else:
+                    # Default to Persian
+                    request.LANGUAGE_CODE = 'fa'
+            else:
+                # Default to Persian if no Accept-Language header
+                request.LANGUAGE_CODE = 'fa'
         
         # Set the language for this request
         translation.activate(request.LANGUAGE_CODE)
+        
+        # Also activate for Parler
+        from parler.utils.context import switch_language
+        request._parler_language = request.LANGUAGE_CODE
         
         response = self.get_response(request)
         

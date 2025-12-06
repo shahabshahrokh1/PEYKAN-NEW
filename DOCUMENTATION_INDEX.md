@@ -12,6 +12,7 @@
 3. 📝 [راهنمای راه‌اندازی لوکال](./docs/setup/راهنمای_راه_اندازی_لوکال.md)
 
 ### برای کار با قابلیت‌های خاص
+- 🌍 **زبان و تم:** [Theme & Language System](./docs/features/THEME_AND_LANGUAGE_SYSTEM.md)
 - 🖼️ **تصاویر:** [Image Optimization](./docs/features/image-optimization/)
 - 🎨 **Hero Slider:** [Hero Slider Guide](./docs/features/hero-slider/)
 - 🎭 **رویدادها:** [Events System](./docs/features/events/)
@@ -56,6 +57,7 @@ docs/
 │   │   ├── INVOICE_SYSTEM_ANALYSIS.md
 │   │   └── ...
 │   │
+│   ├── THEME_AND_LANGUAGE_SYSTEM.md  # 🌍 سیستم زبان و تم
 │   ├── BANNER_SETUP_GUIDE.md   # 🎯 بنرها
 │   └── SMART_RTL_DETECTION.md  # 🔄 RTL Detection
 │
@@ -84,6 +86,21 @@ docs/
 ---
 
 ## 🔍 دسترسی سریع به موضوعات
+
+### 🌍 Theme & Language System
+**مسیر:** `docs/features/THEME_AND_LANGUAGE_SYSTEM.md`
+
+**موضوعات:**
+- تنظیمات پیش‌فرض زبان (فارسی)
+- تنظیمات پیش‌فرض تم (Light Mode)
+- منطق اولویت‌بندی تم
+- پشتیبانی RTL/LTR
+- مدیریت ترجیحات کاربر
+- راهنمای توسعه و عیب‌یابی
+
+**خلاصه:** سیستم جامع مدیریت زبان (فارسی، انگلیسی، ترکی) و تم (Light/Dark) با احترام به تنظیمات سیستم کاربر.
+
+---
 
 ### 🖼️ Image Optimization
 **مسیر:** `docs/features/image-optimization/`
@@ -262,6 +279,7 @@ peykan-tourism/
 ## 🆘 نیاز به کمک؟
 
 ### مشکلات رایج
+- **زبان یا تم اشتباه:** [Theme & Language Guide](./docs/features/THEME_AND_LANGUAGE_SYSTEM.md)
 - **تصاویر لود نمیشوند:** [Image Guide](./docs/features/image-optimization/)
 - **Hero Slider کار نمیکند:** [Hero Slider Fixes](./docs/features/hero-slider/)
 - **خطای CSRF:** استفاده از `fix-csrf-issue.sh`

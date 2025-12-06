@@ -7,11 +7,11 @@ import { useContactInfo, contactApi, ContactMessage } from '../../../lib/api/sta
 import { SkeletonLoader } from '../../../components/ui/SkeletonLoader';
 import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
-import { 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Clock, 
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
   Send,
   CheckCircle
 } from 'lucide-react';
@@ -41,19 +41,19 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!formData.full_name || !formData.email || !formData.subject || !formData.message) {
       toast.error(t('form.validation.required'));
       return;
     }
 
     setIsSubmitting(true);
-    
+
     try {
       await contactApi.sendContactMessage(formData);
       setSubmitSuccess(true);
       toast.success(t('form.success'));
-      
+
       // Reset form
       setFormData({
         full_name: '',
@@ -113,7 +113,7 @@ export default function ContactPage() {
             >
               <div>
                 <h2 className="heading-2 mb-8">{t('info.title')}</h2>
-                
+
                 {error ? (
                   <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-6">
                     <p className="text-red-600 dark:text-red-400">{error}</p>
